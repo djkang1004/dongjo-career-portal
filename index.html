@@ -386,7 +386,7 @@ render();
 const TITLES={ko:'강동조 커리어 포털 | 글로벌 SCM·베트남 전략 자문',en:'Kang Dong-Jo Career Portal | From Nexen Executive to Vietnam Strategy Consultant'};
 function setLang(g){document.documentElement.lang=g; document.title=TITLES[g]; document.getElementById('bko').classList.toggle('on',g==='ko'); document.getElementById('ben').classList.toggle('on',g==='en'); try{localStorage.setItem('djlang',g)}catch(e){}}
 document.getElementById('bko').onclick=()=>setLang('ko'); document.getElementById('ben').onclick=()=>setLang('en');
-let saved='ko'; try{saved=localStorage.getItem('djlang')||(((navigator.language||'ko').slice(0,2)==='en')?'en':'ko')}catch(e){} setLang(saved==='en'?'en':'ko');
+let saved='ko'; try{saved=localStorage.getItem('djlang')||(((navigator.language||'ko').slice(0,2)==='en')?'en':'ko')}catch(e){} try{const qp=new URLSearchParams(location.search).get('lang');if(qp==='en'||qp==='ko')saved=qp;}catch(e){} setLang(saved==='en'?'en':'ko');
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
